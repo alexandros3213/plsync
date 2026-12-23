@@ -1,0 +1,98 @@
+# Run `sh scripts/init-dirs.sh` once before the first `docker compose up -d`:
+# it creates the folders (owned by PUID:PGID) and the master key for the
+# encrypted credential store.
+#
+# slskd is NOT part of this file (v4.1): run your own slskd in its own
+# container, e.g. with docs/slskd/docker-compose.yml (see docs/slskd/README.md).
+# plsync needs three things from it:
+#   1. its address and API key: SLSKD_URL / SLSKD_API_KEY in .env, or
+#      Settings > Credentials > slskd in the UI;
+#   2. the folder it downloads into, mounted here (SLSKD_DOWNLOADS_PATH);
+#   3. a way to reach it: the shared Docker network below (slskd_default, made
+#      by docs/slskd/docker-compose.yml) or any address the worker can reach.
+#
+# Navidrome is not part of this file either: an existing container on the
+# external network `navidrome_default` is reused (reached at http://navidrome:4533).
+
+name: plsync
+
+x-common: &common
+  restart: unless-stopped
+  user: "${PUID:-1000}:${PGID:-1000}"
+  networks: [media]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  browser:
+    # Headless Chromium sidecar for playlists over 100 tracks. Internal only:
+    # no published ports, no volumes.
+    restart: unless-stopped
+    build: ./browser-scraper
+    image: plsync-browser:local
+    networks: [media]
+    shm_size: 512m
+    mem_limit: 1536m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+  worker:
+    <<: *common
+    # On stop, the worker finishes the song it is downloading and writes the
+    # playlist files (up to 90 s) before exiting.
+    stop_grace_period: 2m
+    build: .
+    image: plsync-worker:local
+    env_file: .env
+    environment:
+      # Your slskd as the worker reaches it (Settings > Credentials > slskd wins).
+      SLSKD_URL: ${SLSKD_URL:-http://slskd:5030}
+      NAVIDROME_URL: http://navidrome:4533
+      BROWSER_SCRAPER_URL: http://browser:8090
+      MUSIC_DIR: /music
+      STAGING_DIR: /staging/complete
+      STATE_DB_PATH: /data/state.db
+      MASTER_KEY_FILE: /run/secrets/plsync_master_key
+    secrets:
+      - plsync_master_key
+    volumes:
+      - ${MUSIC_PATH:-./data/music}:/music
+      # The folder your slskd downloads into (its directories.downloads, as a
+      # host path). plsync picks finished downloads up from here and moves them
+      # into the music folder, so it must be writable for PUID:PGID.
+      - ${SLSKD_DOWNLOADS_PATH:?set SLSKD_DOWNLOADS_PATH in .env to the folder your slskd downloads into}:/staging/complete
+      - ${DATA_ROOT:-./data}/worker:/data
+    networks: [media, navidrome_default, slskd]
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${WEB_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=4).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+networks:
+  media: {}
+  navidrome_default:
+    external: true
+  # The network of your slskd's own compose project (docs/slskd/docker-compose.yml
+  # creates "slskd_default"). Running slskd somewhere else? Create it once with
+  # `docker network create slskd_default` and use slskd's address as SLSKD_URL.
+  slskd:
+    external: true
+    name: ${SLSKD_NETWORK:-slskd_default}
+
+secrets:
+  # Created by scripts/init-dirs.sh; kept outside data/ so a copy of data/
+  # alone can't decrypt the stored credentials.
+  plsync_master_key:
+    file: ${MASTER_KEY_PATH:-./secrets/master.key}

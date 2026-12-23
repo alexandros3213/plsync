@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">plsync</string>
+    <string name="channel_playback">Now playing</string>
+    <string name="muter_name">plsync: quiet in the car</string>
+
+    <!-- Only the window before Compose draws; the app's colours are in ui/theme/Palettes.kt. -->
+    <color name="window">#0E0E11</color>
+    <style name="Theme.Plsync" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+        <item name="android:colorBackground">@color/window</item>
+    </style>
+</resources>

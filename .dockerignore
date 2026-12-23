@@ -1,0 +1,17 @@
+.git
+.env
+data/
+secrets/
+.versions/
+assets/
+tests/
+**/__pycache__
+*.pyc
+.pytest_cache
+deploy.env
+private/
+graphify-out/
+CLAUDE.md
+.graphifyignore
+.claude/
+clients/

@@ -1,0 +1,17 @@
+{
+  "id": "my-plugin",
+  "name": "My plugin",
+  "version": "0.1.0",
+  "author": "you",
+  "description": "A template: counts the songs plsync downloads, shows the count on its card and on every page. Rename the folder and the id, then make it yours.",
+  "api_version": 1,
+  "permissions": {
+    "network": [],
+    "music": "none"
+  },
+  "settings": [
+    { "key": "show_badge", "type": "bool", "label": "Show the counter on every page", "default": true,
+      "help": "A small badge in the top-right corner (static/ui.js)." },
+    { "key": "greeting", "type": "text", "label": "What C-90 says when you click the badge", "default": "Another one for the collection!" }
+  ]
+}

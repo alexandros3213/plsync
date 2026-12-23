@@ -1,0 +1,60 @@
+name: android release
+
+# Builds the Android app and adds it to a release as soon as you publish one: people can then download the
+# APK and install it. Needs the signing key in the repository's secrets, once: see
+# clients/android/README.md, "Releases". Uses only GitHub's own actions, because it can read that key.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release to add the app to (its tag, for example v4.4.0)
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: ./.github/actions/android-setup
+
+      - name: Signing key
+        env:
+          KEYSTORE: ${{ secrets.PLSYNC_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "::error::There is no signing key in this repository's secrets. See clients/android/README.md, Releases."
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/plsync.jks"
+
+      - name: Test and build
+        working-directory: clients/android
+        env:
+          PLSYNC_KEYSTORE: ${{ runner.temp }}/plsync.jks
+          PLSYNC_KEYSTORE_PASSWORD: ${{ secrets.PLSYNC_KEYSTORE_PASSWORD }}
+        run: sh gradlew :transitions:test :app:testDebugUnitTest :app:assembleRelease :app:bridgeZip
+
+      - name: Add to the release
+        working-directory: clients/android/app/build/outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' "$GITHUB_WORKSPACE/clients/android/app/build.gradle.kts")
+          cp apk/release/app-release.apk "plsync-player-$version.apk"
+          sha256sum "plsync-player-$version.apk" > "plsync-player-$version.apk.sha256"
+          gh release upload "$TAG" "plsync-player-$version.apk" "plsync-player-$version.apk.sha256" bridge/plsync-bridge.zip --clobber
+
+      - name: Forget the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/plsync.jks"

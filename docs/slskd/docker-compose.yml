@@ -1,0 +1,40 @@
+# slskd in its own container, for plsync (v4.1). Copy this folder somewhere of
+# its own (e.g. ~/docker/slskd), copy .env.example to .env, then:
+#
+#   mkdir -p app downloads incomplete && cp slskd.yml.example app/slskd.yml
+#   (edit app/slskd.yml: your Soulseek login, the web login, the API key)
+#   docker compose up -d
+#
+# The project is named "slskd", so Docker creates the network "slskd_default"
+# that plsync's worker joins (it reaches this container as http://slskd:5030).
+# See README.md in this folder.
+
+name: slskd
+
+services:
+  slskd:
+    image: slskd/slskd:${SLSKD_VERSION:-0.25.1}
+    container_name: slskd
+    restart: unless-stopped
+    # The same uid/gid as plsync, so plsync can move what slskd downloads.
+    user: "${PUID:-1000}:${PGID:-1000}"
+    environment:
+      # Lets you change slskd's settings in its own web UI (System > Options).
+      SLSKD_REMOTE_CONFIGURATION: "true"
+    volumes:
+      - ./app:/app                                  # slskd.yml, logs, its database
+      - ${DOWNLOADS_PATH:-./downloads}:/downloads    # finished downloads: plsync's SLSKD_DOWNLOADS_PATH
+      - ${INCOMPLETE_PATH:-./incomplete}:/incomplete
+      - ${SHARED_PATH:-./shared}:/shared:ro         # what you share back on Soulseek
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${SLSKD_WEB_PORT:-5030}:5030"   # web UI
+      - "${SOULSEEK_LISTEN_PORT:-50300}:50300"                  # Soulseek peers (forward it on your router)
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:5030/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 45s
+      retries: 5

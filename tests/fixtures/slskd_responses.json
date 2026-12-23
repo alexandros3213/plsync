@@ -1,0 +1,111 @@
+[
+  {
+    "username": "flacfan",
+    "hasFreeUploadSlot": true,
+    "queueLength": 0,
+    "uploadSpeed": 2500000,
+    "files": [
+      {
+        "filename": "@@music\\Rick Astley\\Whenever You Need Somebody (1987)\\01 - Never Gonna Give You Up.flac",
+        "size": 31000000,
+        "bitDepth": 16,
+        "sampleRate": 44100,
+        "length": 214,
+        "extension": "flac"
+      },
+      {
+        "filename": "@@music\\Rick Astley\\Whenever You Need Somebody (1987)\\cover.jpg",
+        "size": 120000,
+        "extension": "jpg"
+      }
+    ]
+  },
+  {
+    "username": "mp3peer",
+    "hasFreeUploadSlot": true,
+    "queueLength": 1,
+    "uploadSpeed": 400000,
+    "files": [
+      {
+        "filename": "Music\\Rick Astley - Never Gonna Give You Up.mp3",
+        "size": 8600000,
+        "bitRate": 320,
+        "isVariableBitRate": false,
+        "length": 213,
+        "extension": "mp3"
+      }
+    ]
+  },
+  {
+    "username": "lofi",
+    "hasFreeUploadSlot": true,
+    "queueLength": 0,
+    "uploadSpeed": 900000,
+    "files": [
+      {
+        "filename": "stuff\\rick astley - never gonna give you up.mp3",
+        "size": 3400000,
+        "bitRate": 128,
+        "isVariableBitRate": false,
+        "length": 213,
+        "extension": "mp3"
+      }
+    ]
+  },
+  {
+    "username": "extended",
+    "hasFreeUploadSlot": true,
+    "queueLength": 0,
+    "uploadSpeed": 900000,
+    "files": [
+      {
+        "filename": "12inch\\Rick Astley\\Never Gonna Give You Up (Cake Mix).flac",
+        "size": 60000000,
+        "length": 345,
+        "extension": "flac"
+      }
+    ]
+  },
+  {
+    "username": "remixer",
+    "hasFreeUploadSlot": true,
+    "queueLength": 0,
+    "uploadSpeed": 900000,
+    "files": [
+      {
+        "filename": "Remixes\\Rick Astley\\Never Gonna Give You Up (Remix).flac",
+        "size": 30000000,
+        "length": 215,
+        "extension": "flac"
+      }
+    ]
+  },
+  {
+    "username": "busy",
+    "hasFreeUploadSlot": false,
+    "queueLength": 40,
+    "uploadSpeed": 5000000,
+    "files": [
+      {
+        "filename": "Rick Astley\\Whenever You Need Somebody\\01 Never Gonna Give You Up.flac",
+        "size": 31000000,
+        "length": 214,
+        "extension": "flac"
+      }
+    ]
+  },
+  {
+    "username": "wrongsong",
+    "hasFreeUploadSlot": true,
+    "queueLength": 0,
+    "uploadSpeed": 900000,
+    "files": [
+      {
+        "filename": "Rick Astley\\Whenever You Need Somebody\\02 Whenever You Need Somebody.flac",
+        "size": 31000000,
+        "length": 214,
+        "extension": "flac"
+      }
+    ]
+  }
+]

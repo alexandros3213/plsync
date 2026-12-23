@@ -1,0 +1,74 @@
+name: android
+
+# Runs for every change to the Android app or to the Rust core it uses. The app and the ready-made Rust
+# library are kept for two weeks: open the run and look under "Artifacts" to try a pull request.
+
+on:
+  push:
+    paths: ["clients/**", ".github/workflows/android.yml", ".github/actions/android-setup/**"]
+  pull_request:
+    paths: ["clients/**", ".github/workflows/android.yml", ".github/actions/android-setup/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: clients
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            clients/target
+          key: core-${{ runner.os }}-${{ hashFiles('clients/Cargo.lock') }}
+      - run: cargo test --locked -p plsync-core -p plsync-bridge
+      - run: cargo clippy --locked -p plsync-core -p plsync-bridge --all-targets -- -D warnings
+
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: clients/android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/cargo-ndk
+            ~/.cargo/registry
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            clients/target
+          key: android-${{ runner.os }}-${{ hashFiles('clients/Cargo.lock', 'clients/android/gradle/**', 'clients/android/**/*.kts') }}
+          restore-keys: android-${{ runner.os }}-
+      - uses: ./.github/actions/android-setup
+      - name: Tests
+        run: sh gradlew :transitions:test :app:testDebugUnitTest :app:lintDebug --stacktrace
+      - name: Build
+        run: sh gradlew :app:assembleDebug :app:bridgeZip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plsync-player-debug
+          path: clients/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plsync-bridge
+          path: clients/android/app/build/outputs/bridge/plsync-bridge.zip
+          retention-days: 14
+      - name: What failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: clients/android/*/build/reports/tests
+          retention-days: 14

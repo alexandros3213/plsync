@@ -1,0 +1,27 @@
+{
+  "id": "lyrics",
+  "name": "Lyrics",
+  "version": "1.1.0",
+  "author": "plsync",
+  "description": "Finds lyrics for your songs on LRCLIB (free, no account), fits their timing to your file and saves them as a .lrc file and in the song's tags, so Navidrome and its apps can show them.",
+  "homepage": "https://lrclib.net",
+  "api_version": 1,
+  "permissions": {
+    "network": ["lrclib.net"],
+    "music": "write"
+  },
+  "settings": [
+    { "key": "auto", "type": "bool", "label": "Look up lyrics for new songs", "default": true,
+      "help": "Each song plsync downloads gets its lyrics right after the download." },
+    { "key": "backfill_per_hour", "type": "int", "label": "Songs already in the library, per hour", "default": 30, "min": 0, "max": 500,
+      "help": "Songs downloaded before the plugin was switched on are looked up a few at a time. 0 = only new songs." },
+    { "key": "write_lrc", "type": "bool", "label": "Save a .lrc file next to the song", "default": true,
+      "help": "song.lrc beside song.flac. plsync moves and deletes it together with the song." },
+    { "key": "write_tag", "type": "bool", "label": "Save the lyrics inside the file", "default": true,
+      "help": "FLAC: the LYRICS tag. MP3: USLT, plus SYLT for timed lyrics. Only files plsync downloaded; never your own files." },
+    { "key": "align", "type": "bool", "label": "Fit the timing to the file", "default": true,
+      "help": "Lyrics are timed against some release of the song. This listens for where the singing starts and shifts or stretches the timing to match your file." },
+    { "key": "min_confidence", "type": "float", "label": "How sure the fit must be", "default": 2.5, "min": 1.2, "max": 20,
+      "help": "Below this the fit is not used: the lyrics are timed by the song length only and marked 'needs check'. Higher = stricter." }
+  ]
+}

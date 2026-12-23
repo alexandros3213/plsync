@@ -1,0 +1,20 @@
+{
+  "id": "cd-mascot",
+  "name": "Disc, the CD mascot",
+  "version": "1.0.0",
+  "author": "plsync",
+  "description": "A second mascot: a compact disc who lives by a CD tower on the right edge of the screen, spins in a tall wall-mounted six-disc player while plsync syncs, and now and then talks with C-90. Shown on wide screens.",
+  "api_version": 1,
+  "permissions": {
+    "network": [],
+    "music": "none"
+  },
+  "settings": [
+    { "key": "size", "type": "choice", "label": "Size", "choices": ["auto", "large", "small"],
+      "labels": ["Fit the screen", "Large", "Small"], "default": "auto",
+      "help": "Fit the screen: large on very wide screens, small on wide ones, hidden on narrow ones." },
+    { "key": "talk_to_c90", "type": "bool", "label": "Talk with C-90", "default": true,
+      "help": "Now and then Disc answers C-90, or starts a little chat." },
+    { "key": "chat_minutes", "type": "int", "label": "Start a chat at most every … minutes", "default": 10, "min": 2, "max": 240 }
+  ]
+}

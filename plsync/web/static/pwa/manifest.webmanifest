@@ -1,0 +1,25 @@
+{
+  "name": "plsync",
+  "short_name": "plsync",
+  "description": "Your playlists, mirrored into your own music library.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "/static/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/static/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Sync now", "short_name": "Sync", "url": "/?do=sync",
+      "icons": [{ "src": "/static/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Queue", "url": "/#/queue",
+      "icons": [{ "src": "/static/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Review", "url": "/#/review",
+      "icons": [{ "src": "/static/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "_about": "What C-90 says, by context. 'calm' lines show at every snark level except Off; 'edgy' lines only at Full edgy. C-90 is a 1989 mixtape that stands for privacy, open source, no DRM and owning your music. It never encourages piracy. {files} and {dirs} are filled in. v4.1: 'sharing' is what C-90 says about sharing and peer-to-peer (the P2P button and Side B); 'loved' after a download ({song}, {artist}); 'messages' reminds you of slskd messages ({n}); 'sides' is what it says when turned over.",
+  "name": "C-90",
+  "idle": {
+    "calm": [
+      "All quiet. Your playlists are in sync.",
+      "Nothing to do right now. I'll look at Spotify again at the next scheduled sync.",
+      "Reels resting. Click Sync all if you can't wait.",
+      "Press any ? and I'll explain that part of the app."
+    ],
+    "edgy": [
+      "Just a cassette, idling. No subscription required to look at me.",
+      "Fun fact: this tape has never once asked for your card details.",
+      "Remember when buying an album meant you owned it? I do. I'm made of that memory.",
+      "I don't phone home. I don't even have a phone.",
+      "No ads between songs. No premium tier. Just a tape with opinions.",
+      "Your listening history lives in your own database, not in a data broker's spreadsheet.",
+      "No telemetry, no analytics, no personalised experience. Just a cassette.",
+      "DRM is a lock on something you paid for, with the key kept by someone else.",
+      "Open source means anyone can check what I do. Most apps would rather you didn't look.",
+      "If the server is in your house, so are the logs. That's the point of self-hosting.",
+      "Another price hike somewhere? Files on your disk don't send invoices.",
+      "Want to pay the band? Bandcamp or the merch table beats a fraction of a cent per stream."
+    ]
+  },
+  "syncing": {
+    "calm": [
+      "Syncing. Reading your playlists and fetching what's missing.",
+      "Reels spinning. I'll tell you when it's done.",
+      "Looking up albums and covers on MusicBrainz, the open music encyclopedia."
+    ],
+    "edgy": [
+      "Saving songs to a disk you own. Revolutionary technology, circa 1979.",
+      "Every file I keep for you plays without a login, a licence check or a heartbeat to a server.",
+      "Spinning up. No one is told what you listen to. That's a feature."
+    ]
+  },
+  "searching": {
+    "calm": [
+      "Searching Soulseek. Some songs take a few tries.",
+      "Squinting at search results, checking length, format and quality.",
+      "Not every peer is online right now. If I can't find it, I'll try again later.",
+      "Can't find it under its usual name? ⋮ → Search with my own names."
+    ],
+    "edgy": [
+      "Hunting for a lossless copy. Compressed-to-death is for people who rent.",
+      "Reading file names written by thousands of strangers. Consistency was never their strong suit."
+    ]
+  },
+  "success": {
+    "calm": [
+      "Done! New songs are in your library.",
+      "Sync finished. Navidrome picks them up after its scan.",
+      "Everything I could find is downloaded and tagged."
+    ],
+    "edgy": [
+      "Fresh FLACs. No DRM, no expiry date.",
+      "On your disk, in FLAC, playable in twenty years. That's what owning looks like.",
+      "Downloaded, tagged and filed. Nobody got a report about it."
+    ]
+  },
+  "error": {
+    "calm": [
+      "Something went wrong. Click me and I'll show you where.",
+      "A few songs failed. I can retry them or show you why.",
+      "Tangled tape. The log knows what happened."
+    ],
+    "edgy": [
+      "Tape's tangled. At least nobody will raise my price for it.",
+      "Something broke. Open source means we can at least read why."
+    ]
+  },
+  "tip": {
+    "calm": [
+      "Tip: Settings > Quality & matching lets you order FLAC, WAV and MP3, and choose how strict that order is.",
+      "Tip: Discover only learns from playlists switched on in their ⋮ menu (Use for Discover).",
+      "Tip: the Queue page shows every song of the current sync, live.",
+      "Tip: Logs > Download saves one run, a playlist's history or the raw worker log.",
+      "Tip: songs that wouldn't download wait under Review > Not found. Try other names there.",
+      "Tip: lower-quality copies are upgraded by themselves when a better file turns up.",
+      "Tip: test your logins under Settings > Credentials. A ✓ means they worked.",
+      "Tip: Ctrl+K opens the command palette. Type a song, a playlist or a page.",
+      "Tip: every song has a ⋮ menu: another version, your own file, never include, delete.",
+      "Tip: a song that isn't on Spotify can still join a playlist: Song not on Spotify, above the tracks.",
+      "Tip: Stop after this song ends a sync cleanly; the playlist files are still written.",
+      "Tip: notifications reach your phone through ntfy, Discord or Telegram (Settings > Notifications).",
+      "Tip: save secrets/master.key somewhere else. Your stored logins can't be read without it.",
+      "Tip: profiles under Settings save a whole set of settings, like Hi-res only, for one click.",
+      "Tip: too chatty? Theme > Snark level. My voice has its own switch there too."
+    ],
+    "edgy": []
+  },
+  "rant": {
+    "calm": [
+      "Hey, that tickles.",
+      "I'm awake, I'm awake.",
+      "Careful, my tape is delicate."
+    ],
+    "edgy": [
+      "Stop poking! I'm a cassette, not a subscription you can cancel.",
+      "You know what's annoying? Region locks. And you. Mostly region locks.",
+      "Another poke? Fine: some platforms pay artists fractions of a cent per play and call it a revolution.",
+      "I was rewound with a pencil. I fear nothing. Except monthly fees.",
+      "Poke me again and I'll talk about DRM. Too late: DRM is renting with extra steps.",
+      "Every price hike is a reminder: files on your own disk don't send invoices."
+    ]
+  },
+  "greet": {
+    "cold": [
+      "Oh. It's you. The poker.",
+      "My reels are still sore. What do you want?"
+    ],
+    "neutral": [
+      "Hi. I'm C-90, your cassette. Press any ? and I'll explain it.",
+      "Side A, ready. Click me any time."
+    ],
+    "warm": [
+      "Good to see you. Your library looks healthy today.",
+      "Hey, you! I kept your songs safe while you were away."
+    ],
+    "bestie": [
+      "My favourite human! Everything's synced, nothing's tracked.",
+      "You and me: side A and side B."
+    ]
+  },
+  "share": {
+    "none": [
+      "Soulseek runs on people sharing, and you share 0 files. Share music you have the right to share: your own recordings or free releases.",
+      "Your share folder is empty. Point SHARED_PATH at music you may share, like your band's demos or Creative Commons albums."
+    ],
+    "some": [
+      "You share {files} files in {dirs} folders on Soulseek. That keeps the network alive. Thank you.",
+      "{files} files shared. Good Soulseek manners: share what you have the right to share."
+    ],
+    "unknown": [
+      "I can't see slskd's shares right now. Sharing is set with SHARED_PATH in your .env."
+    ]
+  },
+  "lore": [
+    {
+      "id": "side_a",
+      "title": "Side A",
+      "when": {},
+      "text": "I was recorded in 1989 on a kitchen table: a mixtape made for one friend, rewound with a pencil. Copied for friends until I wore thin, and then I found you."
+    },
+    {
+      "id": "first_sync",
+      "title": "Play",
+      "when": {
+        "syncs": 1
+      },
+      "text": "First sync done. Every playlist I mirror ends up as files on your own disk: no account, no tracking, no expiry date."
+    },
+    {
+      "id": "songs_100",
+      "title": "Leader tape",
+      "when": {
+        "songs": 100
+      },
+      "text": "A hundred songs. In my day that was two and a half cassettes and a very sore wrist."
+    },
+    {
+      "id": "songs_500",
+      "title": "Side B",
+      "when": {
+        "songs": 500
+      },
+      "text": "Five hundred songs on your own disk. No licence dispute can take them back, and no app logs when you play them."
+    },
+    {
+      "id": "songs_1000",
+      "title": "Chrome tape",
+      "when": {
+        "songs": 1000
+      },
+      "text": "A thousand songs. In 1989 that took a shoebox of tapes. Now it fits in a folder you control."
+    },
+    {
+      "id": "first_upgrade",
+      "title": "Hi-fi",
+      "when": {
+        "upgrades": 1
+      },
+      "text": "I swapped a lower-quality copy for a better one. It's what tape heads dream of: noise reduction, but for your whole library."
+    },
+    {
+      "id": "weekly",
+      "title": "Weekly mix",
+      "when": {
+        "weekly": 1
+      },
+      "text": "Discover Weekly, mirrored. An algorithm picks it, and I put the songs where no algorithm reaches: your disk."
+    },
+    {
+      "id": "discovery",
+      "title": "Liner notes",
+      "when": {
+        "discovery": 1
+      },
+      "text": "My first Discovery playlist. I read your plays from your own Navidrome, and the reasoning never leaves your machine."
+    },
+    {
+      "id": "week",
+      "title": "Seven days",
+      "when": {
+        "days": 7
+      },
+      "text": "A week together, and I never phoned home once. No telemetry, no analytics. The code is open: check."
+    },
+    {
+      "id": "month",
+      "title": "Thirty days",
+      "when": {
+        "days": 30
+      },
+      "text": "A month. Back in '89 a tape lasted that long in a hot car. You've kept me cooler than that."
+    },
+    {
+      "id": "rants",
+      "title": "Tape fatigue",
+      "when": {
+        "rants": 3
+      },
+      "text": "You poke me a lot. I spent years in a bumpy glovebox, so I can take it, but my reels have feelings."
+    },
+    {
+      "id": "helps",
+      "title": "Liner notes, vol. 2",
+      "when": {
+        "helps": 10
+      },
+      "text": "Ten questions answered. Knowledge is like music: better when it's open and passed on."
+    }
+  ],
+  "wrapped": {
+    "calm": [
+      "{downloaded} songs this year. That's a lot of tape. Well, of bytes.",
+      "You played {hit_rate} of the songs Discover found. I'm counting that as a win.",
+      "{top_artist} again? You have a type, and I respect it.",
+      "{upgraded} songs swapped for better copies. Small upgrades add up.",
+      "Busiest day: {busiest_day}. I remember the hum of that one."
+    ],
+    "edgy": [
+      "{downloaded} songs, zero ads, zero algorithms watching. This is what owning your music looks like.",
+      "{hit_rate} of my suggestions stuck. Not bad for a cassette with no market research.",
+      "{top_artist}, {top_artist}, {top_artist}. Should I just rename the library?",
+      "{upgraded} files upgraded. Lossy is a phase. You grew out of it.",
+      "{busiest_day} was wild. Your Pi and I still haven't recovered."
+    ]
+  },
+  "sharing": {
+    "calm": [
+      "Sharing is caring.",
+      "Good music travels peer-to-peer. Open a folder and join the circle.",
+      "Friends don't let friends settle for 128kbps.",
+      "You wouldn't gatekeep a perfect album, would you?",
+      "Check on slskd! Who knows… you might have some messages from some dear fellow peers!",
+      "Peer-to-peer is just lending a friend a record. The friend happens to live in Finland and you'll never meet.",
+      "Every folder you share is a little library card for a stranger.",
+      "Upload slots are like chairs at a party: leave a few free.",
+      "Say thanks in the chat. Somewhere, a peer just spent their evening's upload on you.",
+      "Peer-to-peer etiquette: share back, keep your folders tidy, and never name everything track01."
+    ],
+    "edgy": [
+      "In a P2P network everyone is the server. Including you. Congratulations on your promotion.",
+      "Somewhere a peer is uploading their whole 90s jazz-fusion collection at 12 KB/s. That's a hero.",
+      "Napster ran so Soulseek could walk. Slowly. For twenty years. Respect the stamina.",
+      "The best recommendations come from a stranger's folder called 'misc 2 (good)'.",
+      "Ratio isn't a number, it's a personality.",
+      "A network with no servers, no ads and no algorithm. Just people with folders. Imagine.",
+      "Taking without sharing is like borrowing a tape and keeping it in your car for eleven years. We all know someone."
+    ]
+  },
+  "loved": [
+    "Ooh, {song}! I love this one.",
+    "{artist}! Good taste. I'd play {song} on repeat if I had a repeat button.",
+    "{song} just landed. My reels are doing a little dance.",
+    "This one's a keeper: {song} by {artist}.",
+    "Okay, {song} is officially my favourite. Until the next one.",
+    "{artist} on my tape? I'm honoured."
+  ],
+  "messages": {
+    "unread": [
+      "Check on slskd! You have {n} unread message{s}. A dear fellow peer might be saying thanks.",
+      "Psst: {n} message{s} waiting in slskd. Someone on Soulseek wants a word."
+    ],
+    "reminder": [
+      "Check on slskd! Who knows… you might have some messages from some dear fellow peers!",
+      "When did you last read your Soulseek messages? Peers sometimes ask nicely, or say thanks."
+    ]
+  },
+  "sides": {
+    "A": [
+      "Side A: the useful side. Tips, status, how things work.",
+      "Back on Side A. Let's be helpful."
+    ],
+    "B": [
+      "Side B: the bonus tracks. Jokes, stories, and opinions nobody asked for.",
+      "Flipped! Side B is where I keep the good stuff."
+    ]
+  },
+  "stats": {
+    "new": [
+      "You've only just started. Download a little, share a lot, and the network remembers you kindly.",
+      "Early days: {downloaded} songs in. Check that slskd shares your folder before you go further."
+    ],
+    "praise": [
+      "{uploaded} songs given back for {downloaded} taken. You're what Soulseek was built on. Respect.",
+      "{people_served} people got music from you. {top_song} is your hit: shared {top_times} times. Hero work.",
+      "Ratio {ratio}. You give more than you take. Keep the doors open, comrade."
+    ],
+    "fair": [
+      "{uploaded} up, {downloaded} down. Fair trade. Leave slskd running at night and tip the scales.",
+      "{gb} GB shared so far. Not bad. The network runs on people like you staying online."
+    ],
+    "nudge": [
+      "{downloaded} songs taken, {uploaded} given back. The network fed you; feed it back. Keep slskd online.",
+      "Ratio {ratio}. That's taking more than giving. Share your folder and leave slskd running."
+    ],
+    "leech": [
+      "{downloaded} songs taken and next to nothing given back. That's leeching. The network starves when everyone does it.",
+      "You share {shared_files} files. Soulseek isn't a shop. It's people sharing. Share back."
+    ]
+  },
+  "leech": {
+    "protest": [
+      "LEECHING IS BAD FOR THE NETWORK. Every song you have came from someone who shared it. Share your folder in slskd.",
+      "I'm on strike until you share back! {downloaded} songs taken, {uploaded} given. Soulseek dies when people only take.",
+      "No sharing, no network. People kept these songs alive for decades by sharing. Do your part: share and stay online.",
+      "Taking without giving makes you a leech, and leeches get banned by peers. Open your share folder. Please."
+    ]
+  }
+}

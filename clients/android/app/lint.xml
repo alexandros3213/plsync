@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- UniFFI's bindings ask whether this class exists before they use it. -->
+    <issue id="NewApi">
+        <ignore regexp="java\.lang\.ref\.Cleaner" />
+    </issue>
+    <!-- The versions are chosen on purpose, see README.md. -->
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+    <!-- plsync's pixel icons are copied as a set; the release build drops the ones nobody uses. -->
+    <issue id="UnusedResources" severity="ignore" />
+    <!-- Release builds are for phones. -->
+    <issue id="ChromeOsAbiSupport" severity="ignore" />
+</lint>

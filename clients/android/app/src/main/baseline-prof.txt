@@ -1,0 +1,15 @@
+# What Android compiles ahead of time, so that the app is quick from its first start on.
+# Compose, Coil and Lifecycle bring lists like this one. Here is the rest: our own code, and what starts with it.
+HSPLorg/plsync/**->**(**)**
+Lorg/plsync/**;
+HSPLcom/sun/jna/**->**(**)**
+Lcom/sun/jna/**;
+HSPLandroidx/navigation3/**->**(**)**
+Landroidx/navigation3/**;
+HSPLkotlinx/coroutines/**->**(**)**
+Lkotlinx/coroutines/**;
+HSPLkotlin/collections/**->**(**)**
+HSPLkotlin/coroutines/**->**(**)**
+# playing: needed a moment later
+HPLandroidx/media3/**->**(**)**
+Landroidx/media3/**;

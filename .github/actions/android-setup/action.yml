@@ -1,0 +1,15 @@
+name: Set up the Android build
+description: Java, and Rust with what it needs to build for phones. The Android SDK and NDK are on GitHub's machines already.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: "21"
+    - name: Rust for Android
+      shell: bash
+      run: |
+        rustup target add aarch64-linux-android x86_64-linux-android
+        cargo ndk --version 2>/dev/null || cargo install cargo-ndk --locked --version 4.1.2

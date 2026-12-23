@@ -1,0 +1,11 @@
+[project]
+name = "plsync"
+version = "4.4.0"
+description = "Keep public Spotify and Deezer playlists as real files in your own Navidrome library"
+license = "GPL-3.0-or-later"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

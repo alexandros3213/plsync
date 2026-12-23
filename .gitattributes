@@ -1,0 +1,13 @@
+# Line endings: always LF in the repository (Windows editors must not bring CRLF back).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.aseprite binary
+*.flac binary
+*.mp3 binary
+*.wav binary
+*.7z binary
+*.ttf binary
+*.jar binary
+*.bat text eol=crlf

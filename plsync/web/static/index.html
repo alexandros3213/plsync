@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" class="dark" data-palette="monochrome" data-radius="pill" data-font="mono" data-heading="body" data-icons="pixel" data-motion="full" data-sound="off" data-snark="full" data-voice="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>plsync</title>
+<script>
+/* Pre-paint theme engine: runs before first paint so there is no flicker. */
+(function () {
+  var d = document.documentElement, get = function (k, def, ok) {
+    try { var v = localStorage.getItem("ss." + k); return ok.indexOf(v) >= 0 ? v : def; } catch (e) { return def; }
+  };
+  var scheme = get("scheme", "system", ["light", "dark", "system"]);
+  var dark = scheme === "dark" || (scheme === "system" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  d.classList.remove("dark", "light"); d.classList.add(dark ? "dark" : "light");
+  d.dataset.scheme = scheme;
+  d.dataset.palette = get("palette", "monochrome", ["monochrome", "oled", "amber", "emerald", "nord", "sepia", "blossom"]);
+  d.dataset.radius = get("radius", "pill", ["sharp", "soft", "rounded", "round", "pill"]);
+  d.dataset.font = get("font", "mono", ["mono", "departure", "regular"]);
+  d.dataset.heading = get("heading", "body", ["body", "silkscreen", "press"]);
+  d.dataset.sound = get("sound", "off", ["off", "on"]);
+  d.dataset.snark = get("snark", "full", ["full", "tips", "off"]);
+  d.dataset.icons = get("icons", "pixel", ["pixel", "classic"]);
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  d.dataset.motion = get("motion", calm ? "reduced" : "full", ["full", "default", "reduced"]);
+  d.dataset.voice = get("voice", "on", ["on", "off"]);
+})();
+</script>
+<link rel="stylesheet" href="/static/css/theme.css">
+<link rel="icon" href="/static/sprites/favicon.png" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="apple-touch-icon" href="/static/pwa/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="plsync">
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="top-chrome">
+  <div class="top-inner">
+    <a class="brand chrome glass ui-pill" href="#/" aria-label="plsync home">PL//<span class="long">PLSYNC</span></a>
+    <div class="center-cluster">
+      <button class="search-btn chrome glass ui-pill" id="open-palette" aria-label="Open command palette">
+        <span data-icon="search"></span><span class="label">Search or run a command</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="status-pill chrome glass ui-pill" id="status-pill" aria-label="Sync status"></button>
+    </div>
+    <span style="width:40px" aria-hidden="true"></span>
+  </div>
+</header>
+<section class="live card chrome glass" id="live" hidden aria-live="polite" aria-label="Sync status"></section>
+<section class="dl-popup card chrome glass" id="dl-popup" hidden aria-live="polite" aria-label="Download status"></section>
+
+<main id="main" tabindex="-1">
+  <div id="page" aria-live="polite"></div>
+  <div class="bottom-spacer"></div>
+</main>
+
+<nav class="bottom-chrome" aria-label="Primary">
+  <button class="side-pill chrome glass ui-pill" id="drawer-toggle" aria-expanded="false" aria-controls="drawer" aria-label="System info" data-tooltip="System info">
+    <span data-icon="monitor"></span>
+  </button>
+  <div class="dock chrome glass ui-pill">
+    <a class="nav" href="#/" data-route="home"><span data-icon="home"></span><span class="lbl">HOME</span></a>
+    <a class="nav" href="#/playlists" data-route="playlists"><span data-icon="playlist"></span><span class="lbl">PLAYLISTS</span></a>
+    <a class="nav" href="#/queue" data-route="queue"><span data-icon="queue"></span><span class="lbl">QUEUE</span></a>
+    <a class="nav" href="#/discover" data-route="discover"><span data-icon="discover"></span><span class="lbl">DISCOVER</span></a>
+    <a class="nav" href="#/review" data-route="review"><span data-icon="review"></span><span class="lbl">REVIEW</span><span class="count num" id="review-count" hidden></span></a>
+    <a class="nav" href="#/logs" data-route="logs"><span data-icon="logs"></span><span class="lbl">LOGS</span></a>
+    <a class="nav" href="#/settings" data-route="settings"><span data-icon="settings"></span><span class="lbl">SETTINGS</span></a>
+    <span class="divider" aria-hidden="true"></span>
+    <button class="ghost icon-only" id="theme-toggle" aria-label="Theme" aria-expanded="false" aria-controls="theme-panel" data-tooltip="Theme"><span data-icon="palette"></span></button>
+  </div>
+  <button class="side-pill version chrome glass ui-pill num" id="version-badge" aria-label="Version and system info" data-tooltip="System info">
+    <img class="v-logo" src="/static/pwa/icon-192.png" alt="" width="20" height="20"><span class="dot" id="status-dot" aria-hidden="true"></span><span id="version-text">v…</span>
+  </button>
+</nav>
+
+<section class="drawer card chrome glass" id="drawer" aria-label="System info"></section>
+<div class="overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="palette card chrome">
+    <input type="search" id="palette-input" placeholder="Type a command, page, track or playlist…" autocomplete="off" aria-label="Command">
+    <ul id="palette-list" role="listbox"></ul>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+<div class="ctx card chrome" id="ctx" role="menu"></div>
+<aside class="mascot" id="mascot" hidden aria-label="Mascot" data-min="false">
+  <div class="m-bubble card chrome" role="status" aria-live="polite" hidden></div>
+  <button class="m-sprite" type="button" aria-label="Mascot: click for a tip"><span class="m-frames"></span></button>
+  <button class="m-menu" type="button" aria-label="C-90's menu" aria-haspopup="menu" data-tooltip="Talk, lore, help">≡</button>
+  <button class="m-min" type="button" aria-label="Minimise the mascot" data-tooltip="Minimise">–</button>
+  <button class="m-side" type="button" aria-label="Flip the tape (Side A: tips, Side B: jokes)" data-tooltip="Flip the tape">A/B</button>
+  <button class="m-tab chrome glass" type="button" aria-label="Show the mascot" data-tooltip="Show the mascot"><span class="m-tab-art"></span></button>
+</aside>
+
+<script type="module" src="/static/js/app.js"></script>
+<div class="theme-panel card chrome" id="theme-panel" role="dialog" aria-label="Theme options" data-open="false"></div>
+</body>
+</html>

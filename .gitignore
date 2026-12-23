@@ -1,0 +1,40 @@
+.env
+.env.*
+!.env.example
+/data/
+secrets/
+tests/fixtures/live/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+deploy.env
+private/
+.deploy-manifest
+.versions/
+*.7z
+HANDOFF*.md
+instructions.md
+data/worker/plugins/
+
+# local AI-assistant tooling (not part of the project)
+graphify-out/
+CLAUDE.md
+.graphifyignore
+.claude/
+
+# operating systems and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.log
+*.tgz
+
+# Rust build output of the players (clients/)
+clients/target/
+clients/**/build/
+clients/android/.gradle/
+clients/android/local.properties

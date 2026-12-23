@@ -1,0 +1,29 @@
+[package]
+name = "plsync-bridge"
+description = "plsync-core for the Android app, through UniFFI (Kotlin bindings)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+name = "plsync_bridge"
+# cdylib: the .so the app loads (and the host .dll/.so the Kotlin bindings are read from)
+crate-type = ["cdylib", "lib"]
+
+# `cargo run -p plsync-bridge --features cli --bin uniffi-bindgen -- generate ...`
+# (the Gradle task `uniffiBindings` runs it); not built otherwise.
+[[bin]]
+name = "uniffi-bindgen"
+path = "uniffi-bindgen.rs"
+required-features = ["cli"]
+
+[features]
+cli = ["uniffi/cli"]
+
+[dependencies]
+plsync-core.workspace = true
+uniffi = "0.33"
+thiserror.workspace = true
+log.workspace = true

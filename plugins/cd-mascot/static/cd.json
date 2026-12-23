@@ -1,0 +1,1 @@
+{"sheet": "cd.png", "frameWidth": 32, "frameHeight": 32, "columns": 4, "tags": {"idle": {"row": 0, "frames": 4, "fps": 3}, "spin": {"row": 1, "frames": 4, "fps": 14}, "talk": {"row": 2, "frames": 4, "fps": 8}, "happy": {"row": 3, "frames": 4, "fps": 6}}}

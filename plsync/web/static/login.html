@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sign in · plsync</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/static/sprites/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/static/pwa/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="plsync">
+<style>
+  @font-face { font-family: "Geist Mono"; src: url("/static/fonts/geist-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url("/static/fonts/geist-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  :root { color-scheme: dark; --bg: #0a0a0a; --card: #121212; --fg: #ededed; --muted: #a3a3a3; --faint: #737373;
+    --border: #262626; --field: #1c1c1e; --bad: #f87171; }
+  @media (prefers-color-scheme: light) {
+    :root { color-scheme: light; --bg: #fafafa; --card: #fff; --fg: #171717; --muted: #525252; --faint: #737373;
+      --border: #e5e5e5; --field: #f4f4f5; --bad: #b91c1c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center;
+    padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    background: var(--bg); color: var(--fg); font: 15px/1.5 "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  main { width: min(400px, 100%); background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px 22px; }
+  .head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .head img { image-rendering: pixelated; width: 64px; height: 64px; flex: none; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: .02em; }
+  .sub { color: var(--muted); margin: 2px 0 0; font-size: 13px; }
+  label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+  input[type=password] { width: 100%; font: inherit; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--field); color: var(--fg); }
+  input[type=password]:focus-visible { outline: 2px solid var(--muted); outline-offset: 1px; }
+  .user { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  button { width: 100%; margin-top: 14px; font: inherit; font-weight: 700; padding: 11px 16px; border-radius: 999px; border: 0;
+    background: var(--fg); color: var(--bg); cursor: pointer; }
+  button[disabled] { opacity: .6; cursor: wait; }
+  #msg { min-height: 1.5em; margin: 10px 0 0; color: var(--bad); font-size: 13px; }
+  .faint { color: var(--faint); font-size: 12px; margin: 14px 0 0; }
+  code { font: inherit; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <img src="/static/sprites/favicon.png" alt="">
+    <div><h1>plsync</h1><p class="sub">Sign in on this device</p></div>
+  </div>
+  <form id="login" novalidate>
+    <input class="user" type="text" name="username" value="plsync" autocomplete="username" tabindex="-1" aria-hidden="true">
+    <label for="token">Access token</label>
+    <input id="token" name="password" type="password" autocomplete="current-password" required autofocus>
+    <button type="submit" id="go">Sign in</button>
+    <p id="msg" role="alert"></p>
+  </form>
+  <p class="faint">The access token is <code>WEB_AUTH_TOKEN</code> in the server's <code>.env</code>.
+    You stay signed in on this device for 90 days.</p>
+  <p class="faint" style="font-size:11.5px">plsync is provided as is, without warranty. You alone are responsible for how you
+    use it and for following copyright law and the terms of the services it uses. It does not endorse piracy.</p>
+</main>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var safe = function (v) { return v && v.charAt(0) === "/" && v.charAt(1) !== "/" && v.indexOf("\\") < 0 ? v : "/"; };
+  // The page asked for (the #/… part survives the redirect to this page).
+  var next = safe(params.get("next") || ("/" + location.hash));
+  // Already signed in (a link from a notification, say)? Go straight on.
+  if (!params.has("signedout")) {
+    fetch("/api/version", { credentials: "same-origin", headers: { "X-Requested-With": "plsync" } })
+      .then(function (r) { if (r.ok) location.replace(next); }).catch(function () {});
+  }
+  var form = document.getElementById("login"), btn = document.getElementById("go"), msg = document.getElementById("msg");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var token = document.getElementById("token").value.trim();
+    if (!token) { msg.textContent = "Enter the access token."; return; }
+    btn.disabled = true; msg.textContent = "";
+    fetch("/login", { method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json", "X-Requested-With": "plsync" },
+      body: JSON.stringify({ token: token, next: next }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return [r, j]; }); })
+      .then(function (rj) {
+        var r = rj[0], j = rj[1];
+        if (r.ok) { location.replace(safe(j.next)); return; }
+        msg.textContent = r.status === 401 ? "That is not the access token." : (j.detail || ("Sign-in failed (" + r.status + ")"));
+        btn.disabled = false;
+      })
+      .catch(function () { msg.textContent = "Can't reach the server."; btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

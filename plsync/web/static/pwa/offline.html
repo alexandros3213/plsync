@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>plsync · can't reach the server</title>
+<style>
+  :root { color-scheme: dark; --bg: #0a0a0a; --card: #121212; --fg: #ededed; --muted: #a3a3a3; --border: #262626; }
+  @media (prefers-color-scheme: light) { :root { color-scheme: light; --bg: #fafafa; --card: #fff; --fg: #171717; --muted: #525252; --border: #e5e5e5; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px;
+    background: var(--bg); color: var(--fg); font: 15px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  main { width: min(420px, 100%); background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; text-align: center; }
+  img { image-rendering: pixelated; width: 96px; height: 96px; }
+  h1 { font-size: 18px; margin: 12px 0 6px; }
+  p { color: var(--muted); margin: 0 0 18px; }
+  button { font: inherit; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 0; background: var(--fg); color: var(--bg); cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/static/sprites/favicon.png" alt="">
+  <h1>Can't reach plsync</h1>
+  <p>The server didn't answer. Check that Tailscale (or your home network) is on and that the server is running, then try again.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+</main>
+</body>
+</html>

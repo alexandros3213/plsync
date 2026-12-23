@@ -1,0 +1,26 @@
+# slskd's configuration for use with plsync. Copy to app/slskd.yml and fill in
+# the three values marked CHANGE. Avoid " and \ in them.
+# All options: https://github.com/slskd/slskd/blob/master/docs/config.md
+remote_configuration: true
+web:
+  authentication:
+    username: slskd                     # CHANGE: the login of slskd's web UI
+    password: change-me                 # CHANGE
+    api_keys:
+      plsync:
+        key: change-me-to-a-long-random-api-key   # CHANGE: 16-255 characters, e.g. openssl rand -hex 24
+        role: readwrite
+        cidr: 0.0.0.0/0,::/0
+soulseek:
+  username: your-soulseek-name          # CHANGE: any free name; the account is made on first login
+  password: your-soulseek-password      # CHANGE
+  listen_port: 50300
+directories:
+  downloads: /downloads
+  incomplete: /incomplete
+shares:
+  directories:
+    - /shared
+transfers:
+  upload:
+    slots: 4

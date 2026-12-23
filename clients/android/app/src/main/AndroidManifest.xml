@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- ExoPlayer's network wake mode: keeps streaming with the screen off -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Quiet messages in the car (car/): sees when the phone connects to the car, buzzes for the apps that aren't quiet -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+
+    <!-- Lets the settings list the apps you can open, to pick the quiet ones. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!-- usesCleartextTraffic: a home Navidrome is often plain http on the LAN.
+         allowBackup off: the sign-in (Subsonic token, plsync app token) stays on the phone. -->
+    <application
+        android:name=".PlsyncApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/no_backup"
+        android:appCategory="audio"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Plsync"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Plays in the background. Exported: the system, headphones, cars and watches connect to it. -->
+        <service
+            android:name=".playback.PlaybackService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="androidx.media3.session.MediaSessionService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+
+        <!-- Play, next and previous on headphones or in the car while the app is closed. -->
+        <receiver
+            android:name=".playback.ResumeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- The phone connects to the car or leaves it. Switched on together with the setting, see CarReceiver.listen.
+             Exported: these broadcasts come from Android's Bluetooth app. Other apps can't send them. -->
+        <receiver
+            android:name=".car.CarReceiver"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
+                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Keeps messages quiet in the car. Android shows the label in its list of notification access.
+             It runs only when asked to, and never gets to see silent notifications (Android 14 and 12 or later). -->
+        <service
+            android:name=".car.MessageMuter"
+            android:exported="false"
+            android:label="@string/muter_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+            <meta-data android:name="android.service.notification.default_autobind_listenerservice" android:value="false" />
+            <meta-data android:name="android.service.notification.disabled_filter_types" android:value="silent" />
+        </service>
+    </application>
+</manifest>

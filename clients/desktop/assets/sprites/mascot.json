@@ -1,0 +1,27 @@
+{
+  "sheet": "mascot.png",
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "columns": 4,
+  "tags": {
+    "idle": {"row": 0, "frames": 4, "fps": 3},
+    "syncing": {"row": 1, "frames": 4, "fps": 10},
+    "searching": {"row": 2, "frames": 4, "fps": 4},
+    "success": {"row": 3, "frames": 4, "fps": 6},
+    "error": {"row": 4, "frames": 4, "fps": 4},
+    "rant": {"row": 5, "frames": 4, "fps": 12},
+    "talk": {"row": 6, "frames": 4, "fps": 10},
+    "talk_angry": {"row": 7, "frames": 4, "fps": 12},
+    "explain": {"row": 8, "frames": 4, "fps": 4},
+    "idle_b": {"row": 9, "frames": 4, "fps": 3},
+    "syncing_b": {"row": 10, "frames": 4, "fps": 10},
+    "searching_b": {"row": 11, "frames": 4, "fps": 4},
+    "success_b": {"row": 12, "frames": 4, "fps": 6},
+    "error_b": {"row": 13, "frames": 4, "fps": 4},
+    "rant_b": {"row": 14, "frames": 4, "fps": 12},
+    "talk_b": {"row": 15, "frames": 4, "fps": 10},
+    "talk_angry_b": {"row": 16, "frames": 4, "fps": 12},
+    "explain_b": {"row": 17, "frames": 4, "fps": 4},
+    "flip": {"row": 18, "frames": 4, "fps": 12}
+  }
+}

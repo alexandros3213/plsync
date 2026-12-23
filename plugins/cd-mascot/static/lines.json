@@ -1,0 +1,46 @@
+{
+  "_about": "What Disc, the CD mascot, says. 'self': when you click it; 'sync_start' / 'sync_end': around a sync; 'replies': Disc answering something C-90 said; 'openers' + 'c90_answers': a little chat Disc starts and C-90 answers (C-90 says the answer).",
+  "name": "Disc",
+  "self": [
+    "Hi! I'm Disc. 74 minutes of pure digital audio, give or take an error correction.",
+    "Don't touch my shiny side. Fingerprints are forever.",
+    "Red Book standard, 44.1 kHz, 16-bit. Lossless since 1982.",
+    "I live by the tower. It's not hoarding if they're sorted alphabetically.",
+    "That tall thing on the wall plays six of us at once. The glass slides open on its own. Very fancy.",
+    "If I skip, it's not me. It's the table you put me on.",
+    "Bonus track! Track 99, after 20 minutes of silence. You waited, didn't you?",
+    "My favourite feature: no rewinding. Sorry, C-90."
+  ],
+  "sync_start": [
+    "Ooh, spin time!",
+    "Into the player I go. Wheee!",
+    "Glass open, laser warm. Let's go."
+  ],
+  "sync_end": [
+    "Done spinning. A bit dizzy.",
+    "Back to the shelf. That was fun.",
+    "All tracks read, no skips. Nailed it."
+  ],
+  "replies": [
+    "Cassettes. Cute. Do you still rewind with a pencil?",
+    "That's what she said. On track 7.",
+    "Agreed! Also, I have track skipping. Just saying.",
+    "Hiss included at no extra charge, I suppose?",
+    "Fair point, tape. Fair point.",
+    "I'd argue, but I'm read-only.",
+    "Speak up, I'm all the way over here on the shelf!"
+  ],
+  "openers": [
+    "Hey C-90, ever been to a CD tower? It's like a skyscraper for music.",
+    "C-90, quick question: does it hurt when they flip you?",
+    "C-90! How many minutes have you got left? I've got 74.",
+    "Psst, C-90. The glass player is looking at me again."
+  ],
+  "c90_answers": [
+    "Ninety minutes, both sides, and the patience of a saint. Unlike some shiny people.",
+    "Flipping is character building. Try it sometime.",
+    "Towers are just shelves that went to business school.",
+    "At least I don't skip when someone walks past.",
+    "Tell the glass player I said hi. From a respectful distance."
+  ]
+}

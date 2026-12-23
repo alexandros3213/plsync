@@ -1,0 +1,50 @@
+{
+  "icons": [
+    "check",
+    "clock",
+    "discover",
+    "download",
+    "export",
+    "failed",
+    "folder",
+    "grid",
+    "home",
+    "key",
+    "logs",
+    "mismatch",
+    "monitor",
+    "moon",
+    "notfound",
+    "owned",
+    "palette",
+    "pause",
+    "play",
+    "playlist",
+    "plus",
+    "queue",
+    "review",
+    "search",
+    "settings",
+    "skip",
+    "sun",
+    "sync",
+    "table",
+    "trash",
+    "weekly",
+    "x"
+  ],
+  "mascot": {
+    "sheet": "mascot.png",
+    "data": "mascot.json"
+  },
+  "badges": {
+    "gem": "gem.png",
+    "shield": "shield.png"
+  },
+  "discover": [
+    "seeds",
+    "similar",
+    "songs",
+    "playlist"
+  ]
+}

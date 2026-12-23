@@ -1,0 +1,34 @@
+# plsync's own players. `core` is shared by the Windows app (`desktop`) and the
+# Android app (`android/bridge`, through UniFFI). See clients/README.md.
+[workspace]
+resolver = "2"
+members = ["core", "desktop", "android/bridge"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+rust-version = "1.85"
+repository = "https://github.com/alexandros3213/plsync"
+
+[workspace.dependencies]
+plsync-core = { path = "core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "gzip"] }
+# ring, not aws-lc: builds with plain MSVC and the Android NDK (no CMake/NASM)
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+md-5 = "0.10"
+fastrand = "2"
+log = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2

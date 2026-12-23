@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: System tools used by some tests
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends flac ffmpeg
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -p no:cacheprovider
+      - name: No personal data or secrets
+        run: python scripts/scan_private.py
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the worker image
+        run: docker build -t plsync-worker:ci .
+      - name: Build the browser image
+        run: docker build -t plsync-browser:ci browser-scraper
